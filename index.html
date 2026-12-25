@@ -300,7 +300,7 @@
     <p>プロファイルは3つ。<strong>原典型</strong>は質重視のバフェットモデル。<strong>日本株・大型</strong>は野村證券が2026年4月にバフェット保有銘柄の特性から逆算した条件（時価総額9兆円以上／PBR2.2倍以下／予想PER16.2倍以下／配当利回り2.75％以上／ROE13.5％以上／ボラティリティ28.5％以下）。<strong>中小型クオリティ</strong>は同じ思想を小型株向けに厳しくしたものです。</p>
 
     <h3>データについて</h3>
-    <p>銘柄一覧は<strong>日本取引所グループの上場銘柄一覧</strong>（内国株のみ、2026年8月末基準）、財務数値は<strong>Yahoo Finance</strong>から取得したTTM（直近12か月）ベースです（取得日はページ上部に表示）。ボラティリティは日次リターン1年分の年率換算。カバー率はPER88％・PBR99％・ROE99％・自己資本比率78％・FCF36％で、<strong>自社株買いの有無は全銘柄分を取得できなかったため条件から外しています</strong>。実際に発注する前に、必ず決算短信・有価証券報告書の一次情報で確認してください。本ツールは投資助言ではありません。</p>
+    <p>銘柄一覧は<strong>日本取引所グループの上場銘柄一覧</strong>（内国株のみ、2026年8月末基準）、財務数値は<strong>Yahoo Finance</strong>から取得したTTM（直近12か月）ベースです（取得日はページ上部に表示）。ボラティリティは日次リターン1年分の年率換算。カバー率はPER87％・PBR99％・ROE99％・ROA95％・自己資本比率79％・FCF71％で、<strong>自社株買いの有無は全銘柄分を取得できなかったため条件から外しています</strong>。実際に発注する前に、必ず決算短信・有価証券報告書の一次情報で確認してください。本ツールは投資助言ではありません。</p>
   </div>
 </section>
 
@@ -363,11 +363,11 @@ const PROFILES = {
       {f:"roa", n:"ROA",          sub:"総資産利益率",   dir:"gte", th:5,   w:12, u:"%"},
       {f:"opm", n:"営業利益率",   sub:"",               dir:"gte", th:10,  w:8,  u:"%"},
       {f:"upR", n:"増益比率",     sub:"直近4期の前年比", dir:"gte", th:67,  w:16, u:"%"},
-      {f:"fcf", n:"FCF",          sub:"直近12か月",     dir:"bool",th:1,   w:8,  u:""},
+      {f:"fcf", n:"FCF",          sub:"直近12か月",     dir:"bool",th:1,   w:12, u:""},
       {f:"debt",n:"有利子負債",   sub:"純利益の何年分", dir:"lte", th:5,   w:12, u:"年"},
-      {f:"eq",  n:"自己資本比率", sub:"ROA÷ROEの推計",  dir:"gte", th:40,  w:10, u:"%"},
+      {f:"eq",  n:"自己資本比率", sub:"ROA÷ROEの推計",  dir:"gte", th:40,  w:8,  u:"%"},
       {f:"per", n:"PER",          sub:"買値の規律",     dir:"lte", th:20,  w:8,  u:"倍"},
-      {f:"pbr", n:"PBR",          sub:"",               dir:"lte", th:3,   w:8,  u:"倍"}
+      {f:"pbr", n:"PBR",          sub:"",               dir:"lte", th:3,   w:6,  u:"倍"}
     ]},
   jp:{name:"日本株・大型（野村2026型）", short:"大型株", desc:"バークシャー保有銘柄の特性から逆算した大型株条件。",
     crit:[
@@ -384,10 +384,10 @@ const PROFILES = {
       {f:"roa", n:"ROA",          sub:"",               dir:"gte", th:7,  w:12, u:"%"},
       {f:"opm", n:"営業利益率",   sub:"",               dir:"gte", th:10, w:10, u:"%"},
       {f:"upR", n:"増益比率",     sub:"直近4期の前年比", dir:"gte", th:67, w:16, u:"%"},
-      {f:"fcf", n:"FCF",          sub:"直近12か月",     dir:"bool",th:1,  w:8,  u:""},
+      {f:"fcf", n:"FCF",          sub:"直近12か月",     dir:"bool",th:1,  w:12, u:""},
       {f:"debt",n:"有利子負債",   sub:"純利益の何年分", dir:"lte", th:2,  w:12, u:"年"},
-      {f:"eq",  n:"自己資本比率", sub:"",               dir:"gte", th:50, w:12, u:"%"},
-      {f:"per", n:"PER",          sub:"",               dir:"lte", th:15, w:10, u:"倍"}
+      {f:"eq",  n:"自己資本比率", sub:"",               dir:"gte", th:50, w:10, u:"%"},
+      {f:"per", n:"PER",          sub:"",               dir:"lte", th:15, w:8,  u:"倍"}
     ]}
 };
 const DEFAULTS = JSON.parse(JSON.stringify(PROFILES));
