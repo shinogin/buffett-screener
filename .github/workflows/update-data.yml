@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update:
@@ -27,6 +28,18 @@ jobs:
       - name: アイコンを生成（無ければ作られる）
         run: python3 scripts/make_icons.py
 
+      - name: 取得結果の点検（銘柄数が少なすぎたら失敗させる）
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          js = open("jpdata.js", encoding="utf-8").read()
+          d = json.loads(js[len("window.JPDATA="):-1])
+          n = len(d["rows"])
+          print("取得銘柄数:", n, "asof:", d["asof"])
+          if n < 3000:
+              sys.exit("銘柄数が %d 件しかありません。取得元の仕様変更の可能性があります。" % n)
+          EOF
+
       - name: サービスワーカーのキャッシュ名を更新
         run: |
           STAMP=$(date -u +%Y%m%d%H%M)
@@ -39,3 +52,12 @@ jobs:
           git add jpdata.js sw.js icon-192.png icon-512.png icon-180.png icon-512-maskable.png
           git diff --staged --quiet || git commit -m "データ更新 $(date -u +%Y-%m-%d)"
           git push
+
+      - name: 失敗したらIssueを立てる（GitHubからメール通知が届く）
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "週次データ更新が失敗 $(date -u +%Y-%m-%d)" \
+            --body "自動更新が失敗しました。Yahoo Finance 側の仕様変更の可能性があります。実行ログ: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
